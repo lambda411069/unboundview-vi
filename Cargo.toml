@@ -1,0 +1,23 @@
+[package]
+name = "unboundview-vi"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+description = "UnboundView VI - a free camera mod for GTA VI 1.0.2.1 on PengVIn"
+license = "GPL-3.0-or-later"
+authors = ["大肥鱼"]
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+pengvin-mod = { path = "vendor/pengvin-mod" }
+
+[profile.release]
+opt-level = 2
+debug = false
+strip = "symbols"
+
+[workspace]
+exclude = ["vendor/pengvin-mod"]

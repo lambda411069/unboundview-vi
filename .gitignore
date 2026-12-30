@@ -1,0 +1,6 @@
+/target/
+/dist/
+*.zip
+*.so
+__pycache__/
+.DS_Store

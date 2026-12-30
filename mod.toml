@@ -1,0 +1,7 @@
+name = "UnboundView VI"
+version = "0.1.0"
+author = "大肥鱼"
+description = "A detachable free camera for GTA VI 1.0.2.1 on PengVIn. Free view in cutscenes, photo mode and every 3D scene."
+library = "libunboundview_vi.so"
+enabled = true
+abi = "1.6"

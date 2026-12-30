@@ -1,0 +1,41 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Install current stable Rust
+        run: |
+          rustup update stable
+          rustup default stable
+          rustc --version
+
+      - name: Run tests
+        run: cargo test --release --locked
+
+      - name: Build release package
+        run: ./scripts/build.sh
+
+      - name: Publish release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" dist/unboundview-vi-v*.zip dist/SHA256SUMS --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" dist/unboundview-vi-v*.zip dist/SHA256SUMS \
+              --title "UnboundView VI $GITHUB_REF_NAME" \
+              --notes-file docs/RELEASE_NOTES.md
+          fi

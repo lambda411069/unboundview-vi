@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Install current stable Rust
+        run: |
+          rustup update stable
+          rustup default stable
+          rustc --version
+
+      - name: Run tests
+        run: cargo test --release --locked
+
+      - name: Verify the release package builds
+        run: ./scripts/build.sh
