@@ -1,7 +1,7 @@
-<p align="center">
+<!--<p align="center">
   <img src="assets/branding/banner.png" alt="UnboundView VI - a free camera for GTA VI on PengVIn" width="100%">
 </p>
-
+-->
 # UnboundView VI
 
 > 本项目由“大肥鱼”生成。  
